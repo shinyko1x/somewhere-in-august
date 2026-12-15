@@ -1,0 +1,814 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #0d0d0f;
+    color: #eeeeee;
+
+    font-family: Arial, sans-serif;
+
+    padding: 30px;
+}
+
+.background {
+    z-index: -3;
+
+    position: fixed;
+    inset: -30px;
+
+    width: calc(100% + 60px);
+    height: calc(100% + 60px);
+
+    object-fit: cover;
+
+    z-index: -3;
+
+    transform: scale(1.05);
+}
+
+.overlay {
+    z-index: -2;
+    position: fixed;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            rgba(30, 12, 16, 0.35),
+            rgba(18, 8, 11, 0.65)
+        );
+
+    z-index: -2;
+}
+
+
+.card {
+  
+    position: relative;
+    z-index: 20;
+    
+    width: 100%;
+    max-width: 520px;
+
+    padding: 42px;
+
+    text-align: center;
+
+    background: rgba(35, 20, 24, 0.58);
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.55),
+        0 0 80px rgba(150, 55, 75, 0.12);
+
+    backdrop-filter: blur(18px);
+
+    -webkit-backdrop-filter: blur(18px);
+
+    transition: transform 0.15s ease-out;
+transform-style: preserve-3d;
+}
+
+
+/* AVATAR */
+
+.avatar {
+    width: 135px;
+    height: 135px;
+
+    margin: 0 auto 25px;
+
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    border: 2px solid rgba(235, 180, 188, 0.55);
+
+    box-shadow:
+        0 0 25px rgba(180, 70, 90, 0.28),
+        0 0 60px rgba(180, 70, 90, 0.12);
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+/* NAME */
+
+h1 {
+    margin: 0;
+
+    font-size: 36px;
+
+    font-weight: 400;
+
+    letter-spacing: 1px;
+
+    color: #f7e7e7;
+
+    text-shadow:
+        0 0 20px rgba(210, 130, 145, 0.25);
+}
+
+
+.description {
+    margin-top: 10px;
+
+    color: #999;
+
+    font-size: 15px;
+}
+
+
+/* MUSIC */
+
+/* ===== MUSIC PLAYER ===== */
+
+.music {
+    margin-top: 30px;
+    padding: 20px;
+
+    background: rgba(255, 255, 255, 0.055);
+
+    border: 1px solid rgba(255, 255, 255, 0.13);
+
+    border-radius: 18px;
+
+    box-shadow:
+        inset 0 0 30px rgba(200, 110, 125, 0.035);
+}
+
+
+.music-title {
+    font-size: 13px;
+
+    color: #aaa;
+
+    margin-bottom: 7px;
+}
+
+
+.song {
+    font-size: 15px;
+
+    color: #eee;
+
+    margin-bottom: 15px;
+}
+
+
+/* progress */
+
+.progress-container {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 10px;
+
+    color: #999;
+}
+
+
+#progress {
+    flex: 1;
+
+    cursor: pointer;
+}
+
+
+/* buttons */
+
+.player-controls {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 18px;
+
+    margin-top: 15px;
+}
+
+
+.player-controls button {
+    width: 34px;
+    height: 34px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    color: #eee;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+
+.player-controls button:hover {
+    background: rgba(210, 140, 150, 0.15);
+
+    transform: scale(1.08);
+}
+
+
+#play {
+    width: 42px;
+    height: 42px;
+
+    background: rgba(210, 140, 150, 0.12);
+}
+
+
+/* volume */
+
+.volume {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: 12px;
+
+    justify-content: center;
+}
+
+
+#volume {
+    width: 90px;
+
+    cursor: pointer;
+}
+
+
+/* SOCIALS */
+
+.socials {
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 25px;
+}
+
+
+.socials a {
+    padding: 11px 18px;
+
+    background: rgba(255, 255, 255, 0.06);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 14px;
+
+    color: #eee;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.socials a:hover {
+    background: rgba(210, 140, 150, 0.13);
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 25px rgba(170, 65, 85, 0.18);
+}
+
+/* INTERESTS */
+
+h2 {
+    margin-top: 35px;
+
+    font-size: 16px;
+
+    font-weight: 500;
+}
+
+
+.interests {
+    color: #999;
+
+    font-size: 14px;
+}
+
+/* ===== ATMOSPHERE ===== */
+
+#particles {
+    position: fixed;
+    inset: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    pointer-events: none;
+
+    z-index: 999;
+}
+
+/* ===== CUSTOM PLAYER SLIDERS ===== */
+
+#progress,
+#volume {
+    appearance: none;
+    -webkit-appearance: none;
+
+    height: 4px;
+    border: none;
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    cursor: pointer;
+}
+
+/* Круглый ползунок */
+
+#progress::-webkit-slider-thumb,
+#volume::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 11px;
+    height: 11px;
+
+    border-radius: 50%;
+    background: #cb8e99;
+
+    box-shadow: 0 0 8px rgba(166, 91, 112, 0.4);
+
+    transition: transform 0.2s ease;
+}
+
+/* Наведение */
+
+#progress::-webkit-slider-thumb:hover,
+#volume::-webkit-slider-thumb:hover {
+    transform: scale(1.3);
+}
+
+/* Фокус */
+
+#progress:focus-visible,
+#volume:focus-visible {
+    outline: 1px solid #cb8e99;
+    outline-offset: 5px;
+}
+
+.player-controls button {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    color: #e5cbd0;
+    font-size: 14px;
+
+    transition: all 0.25s ease;
+}
+
+.player-controls button:hover {
+    background: rgba(180, 85, 105, 0.15);
+    box-shadow: 0 0 15px rgba(180, 85, 105, 0.2);
+
+    transform: scale(1.1);
+}
+
+#play {
+    background: rgba(180, 85, 105, 0.15);
+    font-size: 16px;
+}
+
+/* ===== TRACK COVER ===== */
+
+.track-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-bottom: 20px;
+
+    text-align: left;
+}
+
+#song-cover {
+    width: 65px;
+    height: 65px;
+
+    flex-shrink: 0;
+    object-fit: cover;
+
+    border-radius: 10px;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.track-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.track-text .song {
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+#track-counter {
+    font-size: 10px;
+    color: #b59a9e;
+}
+
+
+/* ===== PLAYLIST ===== */
+
+.playlist {
+    margin-top: 18px;
+}
+
+#playlist-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    padding: 11px 14px;
+
+    background: rgba(255, 255, 255, 0.04);
+
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 10px;
+
+    color: #e1c5ca;
+    font-size: 12px;
+
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+#playlist-toggle:hover {
+    background: rgba(166, 91, 112, 0.13);
+}
+
+#playlist-arrow {
+    transition: transform 0.3s ease;
+}
+
+#playlist-toggle.open #playlist-arrow {
+    transform: rotate(180deg);
+}
+
+
+/* Список песен */
+
+#playlist-list {
+    display: none;
+
+    max-height: 200px;
+    overflow-y: auto;
+
+    margin-top: 8px;
+    padding-right: 4px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #70434e transparent;
+}
+
+#playlist-list.open {
+    display: block;
+}
+
+
+/* Отдельная песня */
+
+.playlist-track {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 10px;
+
+    margin-bottom: 4px;
+
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    color: #aaa;
+    font-size: 12px;
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.playlist-track:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+
+/* Активная песня */
+
+.playlist-track.active {
+    background: rgba(166, 91, 112, 0.15);
+
+    border-color: rgba(166, 91, 112, 0.15);
+
+    color: #efc2ca;
+}
+
+.track-number {
+    font-size: 10px;
+    opacity: 0.6;
+}
+
+.track-name {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.track-icon {
+    font-size: 10px;
+}
+
+/* ========================================
+   PAGE INTRO ANIMATION
+   ======================================== */
+
+/* Появление фона */
+
+@keyframes backgroundReveal {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* Появление карточки */
+
+@keyframes cardReveal {
+    from {
+        opacity: 0;
+        translate: 0 25px;
+        filter: blur(6px);
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+        filter: blur(0);
+    }
+}
+
+
+/* Появление отдельных элементов */
+
+@keyframes elementReveal {
+    from {
+        opacity: 0;
+        translate: 0 12px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+
+/* Применяем анимации */
+
+.background {
+    animation: backgroundReveal 1.2s ease both;
+}
+
+.card {
+    animation: cardReveal 0.9s ease 0.15s both;
+}
+
+.card .avatar {
+    animation: elementReveal 0.7s ease 0.4s both;
+}
+
+.card h1 {
+    animation: elementReveal 0.7s ease 0.55s both;
+}
+
+.card .description {
+    animation: elementReveal 0.7s ease 0.7s both;
+}
+
+.card .music {
+    animation: elementReveal 0.7s ease 0.85s both;
+}
+
+.card .socials {
+    animation: elementReveal 0.7s ease 1s both;
+}
+
+.card h2,
+.card .interests {
+    animation: elementReveal 0.7s ease 1.1s both;
+}
+
+#particles {
+    animation: backgroundReveal 2s ease both;
+}
+
+
+/* Отключение анимаций по настройкам устройства */
+
+@media (prefers-reduced-motion: reduce) {
+    .background,
+    .card,
+    .card .avatar,
+    .card h1,
+    .card .description,
+    .card .music,
+    .card .socials,
+    .card h2,
+    .card .interests,
+    #particles {
+        animation: none;
+    }
+}
+
+/* ===== PIXEL CAT ===== */
+
+#pixel-pet {
+    position: fixed;
+
+    right: 25px;
+    bottom: 15px;
+
+    width: 144px;
+    height: 144px;
+
+    z-index: 99999;
+
+    user-select: none;
+    touch-action: none;
+}
+
+#cat-button {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+    margin: 0;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    border: none;
+    background: transparent;
+    box-shadow: none;
+
+    cursor: grab;
+
+    touch-action: none;
+}
+
+#cat-button:active {
+    cursor: grabbing;
+}
+
+#pixel-cat {
+    display: block;
+
+    width: 144px;
+    height: 144px;
+
+    background: transparent;
+
+    image-rendering: pixelated;
+
+    pointer-events: none;
+
+    filter: drop-shadow(
+        0 0 8px rgba(180, 65, 85, 0.3)
+    );
+}
+
+
+/* Сообщения котика */
+
+#cat-message {
+    position: absolute;
+
+    bottom: 100%;
+    left: 50%;
+
+    transform: translateX(-50%) translateY(5px);
+
+    width: max-content;
+    max-width: 180px;
+
+    padding: 8px 12px;
+
+    background: rgba(35, 18, 23, 0.9);
+
+    border: 1px solid rgba(200, 110, 130, 0.2);
+    border-radius: 10px;
+
+    color: #efc2ca;
+
+    font-family: monospace;
+    font-size: 11px;
+    text-align: center;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+#cat-message.visible {
+    opacity: 1;
+
+    transform: translateX(-50%) translateY(0);
+}
+/* Compact player and warm wine accents */
+.music { padding: 18px; }
+.track-info { margin-bottom: 16px; }
+.player-row { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 8px; margin-top: 13px; }
+.player-row .volume, .player-row .player-controls, .player-modes { display: flex; align-items: center; gap: 5px; margin: 0; }
+.player-row .volume { justify-content: flex-start; min-width: 0; }
+.player-row .player-controls { justify-content: center; gap: 8px; }
+.player-modes { justify-content: flex-end; }
+.player-row button { display: grid; place-items: center; flex-shrink: 0; width: 27px; height: 32px; padding: 4px; border: 0; border-radius: 8px; background: transparent; color: #e5cbd0; cursor: pointer; transition: color .2s, transform .2s, background .2s; }
+.player-row button svg { width: 18px; height: 18px; }
+.player-row button:hover { color: #fff0ed; background: rgba(166,91,112,.15); transform: scale(1.08); }
+.player-row #play { width: 42px; height: 42px; border-radius: 50%; background: #682b3c; border: 1px solid #cb8e9955; }
+.player-row #play svg { width: 21px; height: 21px; }
+.player-row button[aria-pressed="true"] { color: #ffc0cb; background: #a65b7040; box-shadow: 0 0 9px #a65b7040; }
+.player-row button:focus-visible { outline: 2px solid #cb8e99; outline-offset: 2px; }
+.player-row #volume { width: 60px; min-width: 0; flex: 0 1 60px; margin: 0; }
+#progress { min-width: 0; }
+#progress, #volume { background: linear-gradient(to right,#cb8e99 0%,#cb8e99 var(--fill,0%),#ffffff20 var(--fill,0%),#ffffff20 100%); }
+#progress::-moz-range-thumb, #volume::-moz-range-thumb { width: 11px; height: 11px; border: 0; border-radius: 50%; background: #cb8e99; }
+.playlist { margin-top: 14px; }
+@keyframes avatarGlow {
+  0%,100% { box-shadow: 0 0 20px #a65b7055, 0 0 45px #682b3c55; }
+  50% { box-shadow: 0 0 32px #cb8e9988, 0 0 70px #a65b7066; }
+}
+.card .avatar { animation: elementReveal .7s ease .4s both, avatarGlow 4.5s ease-in-out 1.1s infinite; }
+@media (max-width: 480px) {
+ body { padding: 14px; }
+ .card { padding: 22px 16px; }
+ .music { padding: 13px; }
+ .player-row { gap: 3px; }
+ .player-row .player-controls { gap: 3px; }
+ .player-row button { width: 24px; }
+ .player-row #play { width: 38px; height: 38px; }
+ .player-row #volume { width: 42px; flex-basis: 42px; }
+ .player-modes { gap: 1px; }
+}
+@media (prefers-reduced-motion: reduce) { .card .avatar { animation: none; } }

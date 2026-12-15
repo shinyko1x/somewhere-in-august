@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>somewhere in august</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="icon" type="image/svg+xml"
+      href="images/favicon.svg">
+
+</head>
+
+<body>
+
+<video class="background" autoplay muted loop playsinline>
+    <source src="images/background.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+
+    <main class="card">
+       
+        <div class="avatar">
+            <img src="images/avatar.jpg" alt="my avatar">
+        </div>
+
+        <h1>somewhere in august</h1>
+
+
+        <p class="description">
+            just a little corner of the internet ♡
+        </p>
+
+
+        <div class="music">
+
+   <div class="track-info">
+
+    <img
+        id="song-cover"
+        src="images/covers/default.jpg"
+        alt="Track cover"
+    >
+
+    <div class="track-text">
+
+        <div class="music-title">
+            ♫ currently playing
+        </div>
+
+        <div class="song" id="song-title">
+            Кишлак — Похоть
+        </div>
+
+        <div id="track-counter">
+            01 / 10 tracks
+        </div>
+
+    </div>
+
+
+    </div>
+
+    <div class="progress-container">
+        <span id="current-time">0:00</span>
+
+        <input
+            type="range"
+            id="progress" aria-label="Playback position"
+            min="0"
+            max="100"
+            value="0"
+        >
+
+        <span id="duration">0:00</span>
+    </div>
+
+    <div class="player-row">
+  <div class="volume"><button type="button" id="mute" aria-label="Mute" title="Mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></button><input type="range" id="volume" min="0" max="1" step="0.01" value="0.7" aria-label="Volume"></div>
+  <div class="player-controls"><button type="button" id="prev" aria-label="Previous track" title="Previous track"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5v14M19 5 8 12l11 7z"/></svg></button><button type="button" id="play" aria-label="Play" title="Play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg></button><button type="button" id="next" aria-label="Next track" title="Next track"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5v14M5 5l11 7-11 7z"/></svg></button></div>
+  <div class="player-modes"><button type="button" id="shuffle" aria-label="Shuffle" title="Shuffle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 4-3 5-6m3-4c1-1 2-2 4-2h3m-4-4 4 4-4 4"/></svg></button><button type="button" id="repeat" aria-label="Repeat track" title="Repeat track" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/></svg></button></div>
+</div>
+
+<div class="playlist">
+
+        <button id="playlist-toggle"
+                aria-expanded="false"
+                aria-controls="playlist-list">
+
+            <span>♫ my playlist</span>
+            <span id="playlist-arrow">⌄</span>
+
+        </button>
+
+        <div id="playlist-list"></div>
+
+    </div>
+
+    <audio id="audio"></audio>
+
+</div>
+
+
+        <div class="socials">
+
+            <a href="https://www.instagram.com/shinykox.x/" target="_blank">
+                ◇ instagram
+            </a>
+
+            <a href="https://www.youtube.com/@miiossn" target="_blank">
+                ▶ youtube
+            </a>
+
+            <a href="https://www.tiktok.com/@leyashaw0" target="_blank">
+                ♡ tiktok
+            </a>
+
+             <a href="https://steamcommunity.com/id/shinykoxxx/" target="_blank">
+                ✧ steam
+            </a>
+
+        </div>
+
+
+        <h2>✦ my interests ✦</h2>
+
+        <p class="interests">
+            games · music · anime · art · coding · technology
+        </p>
+
+          </main>
+
+    <div id="pixel-pet">
+
+        <div id="cat-message"></div>
+
+        <button id="cat-button" aria-label="Pet the cat">
+            <canvas id="pixel-cat"
+                    width="24"
+                    height="24">
+            </canvas>
+        </button>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
